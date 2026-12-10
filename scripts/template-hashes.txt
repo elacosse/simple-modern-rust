@@ -1,0 +1,13 @@
+4c79f962c0af2d52 Cargo.toml
+642fef2900141096 Cargo.lock
+b5b85c2ee9714322 src/lib.rs
+e0ef828b51f73614 src/main.rs
+d5faad3b44ebe016 tests/cli.rs
+16a5333251170838 README.md
+6225daf676a4f700 installation.md
+b87257eedd0ef1c8 LICENSE
+1af128086ef448aa Makefile
+36d1cfab00475877 development.md
+564cbe6849e45954 examples/bootstrap.rs
+e0517dae14d51c76 examples/template_test.rs
+a682ac6bf9b66d8d .github/workflows/template.yml

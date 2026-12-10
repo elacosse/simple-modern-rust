@@ -32,7 +32,7 @@ upgrade:
 	cargo update
 
 template-test:
-	python3 scripts/template_test.py
+	cargo run --locked --example template_test
 
 audit:
 	cargo audit --locked

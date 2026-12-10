@@ -23,6 +23,6 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.92.0 --profile minimal
-      - run: python bootstrap.py --name hello-world --owner example-owner --author 'Ada Lovelace' --email ada@example.org --description 'A greeting application'
+      - run: cargo run --locked --example bootstrap -- --name hello-world --owner example-owner --author 'Ada Lovelace' --email ada@example.org --description 'A greeting application'
       - run: cargo build --locked
       - run: cargo test --locked --all-features

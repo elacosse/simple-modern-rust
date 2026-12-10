@@ -20,17 +20,17 @@ The template is a single Cargo package with a binary and a small library. The li
 ### Get started
 
 1. Create a repository from this GitHub template and clone it.
-2. Install [Rust and Cargo with rustup](https://rustup.rs/) and have Python 3 available for the one-time setup. From the new repository, run:
+2. Install [Rust and Cargo with rustup](https://rustup.rs/). From the new repository, run:
 
    ```sh
-   python3 bootstrap.py
+   cargo run --locked --example bootstrap --
    ```
 
-   The script prompts for a project name, GitHub owner, author name and email, and description. For automation, use the corresponding flags shown by `python3 bootstrap.py --help`.
-3. Review the generated files and the manual steps reported by the script. The configurator updates project metadata and CLI references, checks that the template is in its expected state, and removes its own setup files. Check crate-name availability separately if you intend to publish.
+   The configurator prompts for a project name, GitHub owner, author name and email, and description. For automation, use the corresponding flags shown by `cargo run --locked --example bootstrap -- --help`.
+3. Review the generated files and the manual steps reported by the configurator. The configurator updates project metadata and CLI references, checks that the template is in its expected state, and removes its own setup files. Check crate-name availability separately if you intend to publish.
 4. Follow [development.md](development.md) to install the check tools and run `make check`. Replace the example greeting and tests with your application.
 
-Python is required for bootstrap and template-maintainer tests; generated Rust projects do not depend on it. The Makefile workflow is supported on macOS and Linux. The development guide also lists equivalent Cargo commands for Windows.
+The Makefile workflow is supported on macOS and Linux. The development guide also lists equivalent Cargo commands for Windows.
 
 ### What is included
 
@@ -39,4 +39,4 @@ Python is required for bootstrap and template-maintainer tests; generated Rust p
 - Publishing to crates.io is opt-in. An example workflow is kept outside the active workflows directory until you configure it; the publishing guide covers the first manual release and later trusted publishing. Prebuilt binary releases are not included.
 - OpenSpec and agent guidance are available but are not required for Rust builds. The default project stays focused on a small CLI.
 
-Template maintainers: after intentionally modifying files checked by bootstrap, run `python3 scripts/refresh_bootstrap_hashes.py` and `make template-test` to verify a disposable generated project.
+Template maintainers: after intentionally modifying files checked by bootstrap, run `cargo run --locked --example bootstrap -- --refresh-hashes` and `make template-test` to verify a disposable generated project.
